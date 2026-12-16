@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLORE — оплата картой</title>
+    <link rel="icon" type="jpeg"
+          href="logo.jpeg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="container header">
+        <a class="logo" href="index.html">ღFLOREღ</a>
+        <nav class="nav">
+            <a href="index.html#catalog">Каталог</a>
+            <a href="constructor.html">Конструктор</a>
+            <a href="cart.html">Доставка</a>
+            <a href="index.html#contacts">Контакты</a>
+            <a href="cart.html" id="basket">Корзина</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="top">Оплата картой</h1>
+
+        <div class="layout">
+             
+            <div>
+                <div class="bankcard">
+                    <p class="bank">FLORE</p>
+                    <p class="cardnum" id="cardNumShow">0000 0000 0000 0000</p>
+                    <div class="cardrow">
+                        <p id="cardHolderShow">IVAN IVANOV</p>
+                        <p id="cardExpShow">MM/YY</p>
+                    </div>
+                </div>
+
+                <div class="order">
+                    <h3>К оплате</h3>
+                    <div class="line">
+                        <p>Товары</p>
+                        <p id="goods">0 ₸</p>
+                    </div>
+                    <div class="line">
+                        <p>Доставка</p>
+                        <p id="delivery">0 ₸</p>
+                    </div>
+                    <div class="total">
+                        <p>Итого</p>
+                        <p id="total">0 ₸</p>
+                    </div>
+                </div>
+                <a class="link" href="cart.html">← Вернуться в корзину</a>
+            </div>
+
+            
+            <form action="thanks.html" method="get">
+                <div class="form">
+                    <h3>Данные карты</h3>
+
+                    <label for="number">Номер карты</label>
+                    <input type="text" id="number" placeholder="0000 0000 0000 0000" maxlength="19" inputmode="numeric" required pattern="[0-9]{4} [0-9]{4} [0-9]{4} [0-9]{4}" title="16 цифр в формате 0000 0000 0000 0000">
+
+                    <label for="holder">Имя на карте</label>
+                    <input type="text" id="holder" placeholder="IVAN IVANOV" required pattern="[A-Za-z ]+" title="Имя на карте пишется латинскими буквами">
+
+                    <div class="two">
+                        <div>
+                            <label for="expires">Срок действия</label>
+                            <input type="text" id="expires" placeholder="ММ/ГГ" maxlength="5" required pattern="(0[1-9]|1[0-2])/[0-9]{2}" title="Например 08/28">
+                        </div>
+                        <div>
+                            <label for="cvv">CVV</label>
+                            <input type="password" id="cvv" placeholder="•••" maxlength="3" inputmode="numeric" required pattern="[0-9]{3}" title="3 цифры на обратной стороне карты">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn dark round wide" type="submit" id="payButton">Оплатить</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer" id="contacts">
+        <div class="container inner">
+            <div class="col">
+                <p class="big">ღFLOREღ</p>
+                <p>Цветочный магазин.</p>
+                <p>Свежие цветы и подарки с доставкой.</p>
+            </div>
+            <div class="col">
+                <p class="head">Оплата</p>
+                <p>Картой онлайн</p>
+                <p>Наличными при получении</p>
+            </div>
+            <div class="col">
+                <p class="head">Доставка</p>
+                <p>По городу и самовывоз</p>
+                <p>Ежедневно 09:00–21:00</p>
+            </div>
+            <div class="col">
+                <p class="head">Контакты</p>
+                <a href="https://wa.me/77762243387">+7 776 224 3387</a>
+                <a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=arinalazovska88%40gmail.com" target="_blank" rel="noopener">arinalazovska88@gmail.com</a>
+            </div>
+        </div>
+        <div class="container">
+            <div class="social">
+                <a href="https://www.instagram.com/quitevcx/" target="_blank" rel="noopener"><img src="images/instagram.jpeg" alt="Instagram"></a>
+                <a href="https://wa.me/77055221784" target="_blank" rel="noopener"><img src="images/whatsapp.jpeg" alt="WhatsApp"></a>
+                <a href="https://t.me/quitevcx" target="_blank" rel="noopener"><img src="images/telegram.jpeg" alt="Telegram"></a>
+            </div>
+            <p class="copy">© 2026 FLORE</p>
+        </div>
+    </footer>
+
+    <script src="js/cart.js"></script>
+    <script>
+        
+        var goods = goodsTotal();
+        if (goods == 0) {
+            location.href = "cart.html";    
+        }
+
+        var delivery = 0;
+        var params = new URLSearchParams(location.search);
+        if (goods > 0 && params.get("get") != "pickup") {
+            delivery = 1000;
+        }
+
+        document.getElementById("goods").textContent = money(goods);
+        document.getElementById("delivery").textContent = money(delivery);
+        document.getElementById("total").textContent = money(goods + delivery);
+        document.getElementById("payButton").textContent = "Оплатить " + money(goods + delivery);
+
+        
+        var numberInput = document.getElementById("number");
+        var holderInput = document.getElementById("holder");
+        var expiresInput = document.getElementById("expires");
+
+        numberInput.addEventListener("input", function () {
+            var digits = numberInput.value.replace(/\D/g, "").slice(0, 16);
+            numberInput.value = digits.replace(/(.{4})(?=.)/g, "$1 ");
+
+            var full = (digits + "0000000000000000").slice(0, 16);
+            document.getElementById("cardNumShow").textContent = full.replace(/(.{4})(?=.)/g, "$1 ");
+        });
+
+        holderInput.addEventListener("input", function () {
+            var name = holderInput.value.replace(/[^A-Za-z ]/g, "").toUpperCase();
+            holderInput.value = name;
+            document.getElementById("cardHolderShow").textContent = name || "IVAN IVANOV";
+        });
+
+        expiresInput.addEventListener("input", function () {
+            var digits = expiresInput.value.replace(/\D/g, "").slice(0, 4);
+            var text = digits;
+            if (digits.length >= 3) {
+                text = digits.slice(0, 2) + "/" + digits.slice(2);
+            }
+            expiresInput.value = text;
+            document.getElementById("cardExpShow").textContent = text || "MM/YY";
+        });
+
+        document.getElementById("cvv").addEventListener("input", function () {
+            this.value = this.value.replace(/\D/g, "");
+        });
+    </script>
+</body>
+</html>

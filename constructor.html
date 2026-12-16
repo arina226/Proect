@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLORE — конструктор букета</title>
+    <link rel="icon" type="jpeg"
+          href="logo.jpeg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="container header">
+        <a class="logo" href="index.html">ღFLOREღ</a>
+        <nav class="nav">
+            <a href="index.html#catalog">Каталог</a>
+            <a class="here" href="constructor.html">Конструктор</a>
+            <a href="cart.html">Доставка</a>
+            <a href="index.html#contacts">Контакты</a>
+            <a href="cart.html" id="basket">Корзина</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="top">Конструктор букета</h1>
+
+        <div class="layout">
+            <div>
+                <div class="preview">
+                    <div class="bouquet" id="bouquet"></div>
+                </div>
+                <div class="box sum">
+                    <div class="line">
+                        <p>Цветы (<b id="count">0</b> шт.)</p>
+                        <p id="sum-flowers">0 ₸</p>
+                    </div>
+                    <div class="line">
+                        <p>Сборка</p>
+                        <p id="sum-work">0 ₸</p>
+                    </div>
+                    <div class="total">
+                        <p>Итого</p>
+                        <p id="sum-total">0 ₸</p>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="box">
+                    <h3>Цветы</h3>
+                    <div class="flower">
+                        <div class="name">
+                            <p>Белая роза</p>
+                            <p class="grey">400 ₸</p>
+                        </div>
+                        <div class="counter">
+                            <button onclick="change(0, -1)">−</button>
+                            <p id="n0">0</p>
+                            <button onclick="change(0, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="flower">
+                        <div class="name">
+                            <p>Красная роза</p>
+                            <p class="grey">400 ₸</p>
+                        </div>
+                        <div class="counter">
+                            <button onclick="change(1, -1)">−</button>
+                            <p id="n1">0</p>
+                            <button onclick="change(1, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="flower">
+                        <div class="name">
+                            <p>Розовая роза</p>
+                            <p class="grey">400 ₸</p>
+                        </div>
+                        <div class="counter">
+                            <button onclick="change(2, -1)">−</button>
+                            <p id="n2">0</p>
+                            <button onclick="change(2, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="flower">
+                        <div class="name">
+                            <p>Пион</p>
+                            <p class="grey">800 ₸</p>
+                        </div>
+                        <div class="counter">
+                            <button onclick="change(3, -1)">−</button>
+                            <p id="n3">0</p>
+                            <button onclick="change(3, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="flower">
+                        <div class="name">
+                            <p>Ромашка</p>
+                            <p class="grey">250 ₸</p>
+                        </div>
+                        <div class="counter">
+                            <button onclick="change(4, -1)">−</button>
+                            <p id="n4">0</p>
+                            <button onclick="change(4, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="flower">
+                        <div class="name">
+                            <p>Гербера</p>
+                            <p class="grey">300 ₸</p>
+                        </div>
+                        <div class="counter">
+                            <button onclick="change(5, -1)">−</button>
+                            <p id="n5">0</p>
+                            <button onclick="change(5, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="flower">
+                        <div class="name">
+                            <p>Эвкалипт</p>
+                            <p class="grey">150 ₸</p>
+                        </div>
+                        <div class="counter">
+                            <button onclick="change(6, -1)">−</button>
+                            <p id="n6">0</p>
+                            <button onclick="change(6, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn dark round wide" onclick="addBouquet(this)">Добавить в корзину</button>
+                <a class="link" href="cart.html">Перейти в корзину →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="contacts">
+        <div class="container inner">
+            <div class="col">
+                <p class="big">ღFLOREღ</p>
+                <p>Цветочный магазин.</p>
+                <p>Свежие цветы и подарки с доставкой.</p>
+            </div>
+            <div class="col">
+                <p class="head">Оплата</p>
+                <p>Картой онлайн</p>
+                <p>Наличными при получении</p>
+            </div>
+            <div class="col">
+                <p class="head">Доставка</p>
+                <p>По городу и самовывоз</p>
+                <p>Ежедневно 09:00–21:00</p>
+            </div>
+            <div class="col">
+                <p class="head">Контакты</p>
+                <a href="https://wa.me/77762243387">+7 776 224 3387</a>
+                <a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=arinalazovska88%40gmail.com" target="_blank" rel="noopener">arinalazovska88@gmail.com</a>
+            </div>
+        </div>
+        <div class="container">
+            <div class="social">
+                <a href="https://www.instagram.com/quitevcx/" target="_blank" rel="noopener"><img src="images/instagram.jpeg" alt="Instagram"></a>
+                <a href="https://wa.me/77055221784" target="_blank" rel="noopener"><img src="images/whatsapp.jpeg" alt="WhatsApp"></a>
+                <a href="https://t.me/quitevcx" target="_blank" rel="noopener"><img src="images/telegram.jpeg" alt="Telegram"></a>
+            </div>
+            <p class="copy">© 2026 FLORE</p>
+        </div>
+    </footer>
+
+    <script src="js/cart.js"></script>
+    <script>
+        var prices = [400, 400, 400, 800, 250, 300, 150];
+        var images = ["white-rose.png", "red-rose.png", "pink-rose.png", "peony.png", "chamomile.png", "gerbera.png", "eucalyptus.png"];
+        var names = ["Белая роза", "Красная роза", "Розовая роза", "Пион", "Ромашка", "Гербера", "Эвкалипт"];
+        var counts = [2, 1, 2, 0, 0, 0, 0];
+        var workPrice = 1200;
+
+        function change(i, step) {
+            counts[i] = Math.max(0, counts[i] + step);
+            update();
+        }
+
+        function addBouquet(button) {
+            var number = 0;
+            var sum = 0;
+            var note = "";
+            var img = "";
+
+            for (var i = 0; i < counts.length; i++) {
+                if (counts[i] > 0) {
+                    number = number + counts[i];
+                    sum = sum + counts[i] * prices[i];
+                    if (note != "") {
+                        note = note + ", ";
+                    }
+                    note = note + names[i] + " ×" + counts[i];
+                    if (img == "") {
+                        img = images[i];
+                    }
+                }
+            }
+
+            if (number == 0) {
+                alert("Выберите хотя бы один цветок");
+                return;
+            }
+            addToCart(button, "Свой букет", sum + workPrice, img, note);
+        }
+
+         
+        function drawBouquet(list) {
+            var box = document.getElementById("bouquet");
+            box.innerHTML = "";
+
+            var row = 0;    
+            var pos = 0;    
+
+            while (pos < list.length) {
+                var capacity = 5 + 2 * row;                       
+                var n = Math.min(capacity, list.length - pos);    
+                var step = 14 + row * 3;                          
+
+                for (var k = 0; k < n; k++) {
+                    
+                    var angle = (k - (n - 1) / 2) * step;
+                    angle = Math.max(-50, Math.min(50, angle));
+
+                     
+                    var h = 80 - row * 10 - Math.abs(angle) * 0.2;
+                    h = Math.max(h, 30);
+
+                    var flower = document.createElement("img");
+                    flower.src = "images/" + list[pos + k];
+                    flower.className = "stem";
+                    flower.style.height = h + "%";
+                    flower.style.zIndex = row;
+                    flower.style.transform = "translateX(-50%) rotate(" + angle + "deg)";
+                    box.appendChild(flower);
+                }
+
+                pos += n;
+                row++;
+            }
+        }
+
+        function update() {
+            var number = 0;
+            var sum = 0;
+            for (var i = 0; i < counts.length; i++) {
+                document.getElementById("n" + i).textContent = counts[i];
+                number = number + counts[i];
+                sum = sum + counts[i] * prices[i];
+            }
+            var work = 0;
+            if (number > 0) { work = workPrice; }
+
+            document.getElementById("count").textContent = number;
+            document.getElementById("sum-flowers").textContent = money(sum);
+            document.getElementById("sum-work").textContent = money(work);
+            document.getElementById("sum-total").textContent = money(sum + work);
+
+             
+            var list = [];
+            for (var round = 0; round < 30; round++) {
+                for (var j = 0; j < counts.length; j++) {
+                    if (counts[j] > round) { list.push(images[j]); }
+                }
+            }
+
+            drawBouquet(list);
+        }
+
+        update();
+    </script>
+</body>
+</html>

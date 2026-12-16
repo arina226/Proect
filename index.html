@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLORE — цветочный магазин</title>
+    <link rel="icon" type="jpeg"
+          href="logo.jpeg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="container header">
+        <a class="logo" href="index.html">ღFLOREღ</a>
+        <nav class="nav">
+            <a href="index.html#catalog">Каталог</a>
+            <a href="constructor.html">Конструктор</a>
+            <a href="cart.html" id="basket">Корзина</a>
+            <a href="index.html#contacts">Контакты</a>
+            <a href="cart.html">Корзина</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container inner">
+                <div>
+                    <h1><b>Дарите чувства, которые не нуждаются в словах</b></h1>
+                    <p>Выберите готовые букеты и подарки.<br>Или соберите свой букет</p>
+                    <div class="buttons">
+                        <a class="btn dark" href="#catalog">Смотреть каталог</a>
+                        <a class="btn light" href="constructor.html">Собрать букет</a>
+                    </div>
+                </div>
+                <img src="images/banner.jpg" alt="Букет из розовых роз">
+            </div>
+        </section>
+
+        <div class="container">
+            <section id="catalog">
+                <h2 class="title">Каталог</h2>
+                <div class="cards">
+                    <article class="card">
+                        <img src="images/classic.jpg" alt="Букет «Классика»">
+                        <h3>Букет “Классика”</h3>
+                        <div class="bottom">
+                            <p class="price">7 000 ₸</p>
+                            <a class="add" href="cart.html"
+                               onclick="addToCart(this, 'Букет Классика', 7000, 'classic.jpg'); return false;">В корзину</a>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/bunny.jpg" alt="Игрушка зайчик">
+                        <h3>Игрушка зайчик</h3>
+                        <div class="bottom">
+                            <p class="price">3 500 ₸</p>
+                            <a class="add" href="cart.html"
+                               onclick="addToCart(this, 'Игрушка зайчик', 3500, 'bunny.jpg'); return false;">В корзину</a>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/bear.jpg" alt="Мягкая игрушка мишка">
+                        <h3>Мягкая игрушка</h3>
+                        <div class="bottom">
+                            <p class="price">2 500 ₸</p>
+                            <a class="add" href="cart.html"
+                               onclick="addToCart(this, 'Мягкая игрушка', 2500, 'bear.jpg'); return false;">В корзину</a>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/flore.jpg" alt="Букет «Весна»">
+                        <h3>Букет “Весна”</h3>
+                        <div class="bottom">
+                            <p class="price">9 500 ₸</p>
+                            <a class="add" href="cart.html"
+                               onclick="addToCart(this, 'Букет Весна', 9500, 'flore.jpg'); return false;">В корзину</a>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/romantic.jpg" alt="Букет «Романтик»">
+                        <h3>Букет “Романтик”</h3>
+                        <div class="bottom">
+                            <p class="price">10 000 ₸</p>
+                            <a class="add" href="cart.html"
+                               onclick="addToCart(this, 'Букет Романтик', 10000, 'romantic.jpg'); return false;">В корзину</a>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/tenderness.jpg" alt="Букет «Нежность»">
+                        <h3>Букет “Нежность”</h3>
+                        <div class="bottom">
+                            <p class="price">8 000 ₸</p>
+                            <a class="add" href="cart.html"
+                               onclick="addToCart(this, 'Букет Нежность', 8000, 'tenderness.jpg'); return false;">В корзину</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+
+        <section class="build">
+            <div class="container inner">
+                <div>
+                    <h2>Соберите свой букет</h2>
+                    <p>Выберите цветы, упаковку и ленту. Букет собирается прямо на экране.</p>
+                    <ol>
+                        <li>Добавьте цветы и измените их количество</li>
+                        <li>Подберите упаковку и ленту</li>
+                        <li>Добавьте игрушку и дополнение</li>
+                    </ol>
+                    <a class="btn dark round" href="constructor.html">Открыть конструктор</a>
+                </div>
+                <div class="pic">
+                    <img src="images/constructor.png" alt="Цветы, упаковка и мишка для конструктора">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contacts">
+        <div class="container inner">
+            <div class="col">
+                <p class="big">ღFLOREღ</p>
+                <p>Цветочный магазин.</p>
+                <p>Свежие цветы и подарки с доставкой.</p>
+            </div>
+            <div class="col">
+                <p class="head">Оплата</p>
+                <p>Картой онлайн</p>
+                <p>Наличными при получении</p>
+            </div>
+            <div class="col">
+                <p class="head">Доставка</p>
+                <p>По городу и самовывоз</p>
+                <p>Ежедневно 09:00–21:00</p>
+            </div>
+            <div class="col">
+                <p class="head">Контакты</p>
+                <a href="https://wa.me/77762243387">+7 776 224 3387</a>
+                <a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=arinalazovska88%40gmail.com" target="_blank" rel="noopener">arinalazovska88@gmail.com</a>
+            </div>
+        </div>
+        <div class="container">
+            <div class="social">
+                <a href="https://www.instagram.com/quitevcx/" target="_blank" rel="noopener"><img src="images/instagram.jpeg" alt="Instagram"></a>
+                <a href="https://wa.me/77055221784" target="_blank" rel="noopener"><img src="images/whatsapp.jpeg" alt="WhatsApp"></a>
+                <a href="https://t.me/quitevcx" target="_blank" rel="noopener"><img src="images/telegram.jpeg" alt="Telegram"></a>
+            </div>
+            <p class="copy">© 2026 FLORE</p>
+        </div>
+    </footer>
+    <script src="js/cart.js"></script>
+</body>
+</html>

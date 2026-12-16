@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLORE — корзина</title>
+    <link rel="icon" type="jpeg"
+          href="logo.jpeg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="container header">
+        <a class="logo" href="index.html">ღFLOREღ</a>
+        <nav class="nav">
+            <a href="index.html#catalog">Каталог</a>
+            <a href="constructor.html">Конструктор</a>
+            <a href="cart.html">Доставка</a>
+            <a href="index.html#contacts">Контакты</a>
+            <a class="here" href="cart.html" id="basket">Корзина</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="top">Корзина и оформление заказа</h1>
+
+        <div class="layout">
+            <div>
+                <div id="items"></div>
+
+                <div class="order">
+                    <h3>Ваш заказ</h3>
+                    <div class="line">
+                        <p>Товары</p>
+                        <p id="goods">0 ₸</p>
+                    </div>
+                    <div class="line">
+                        <p>Доставка</p>
+                        <p id="delivery">0 ₸</p>
+                    </div>
+                    <div class="total">
+                        <p>Итого</p>
+                        <p id="total">0 ₸</p>
+                    </div>
+                </div>
+            </div>
+
+            <form action="thanks.html" method="get" onsubmit="return checkCart()">
+                <div class="form">
+                    <h3>Данные для заказа</h3>
+
+                    <label for="name">Имя</label>
+                    <input type="text" id="name" name="name" placeholder="Введите имя" required pattern="[A-Za-zА-Яа-яЁё\- ]+" title="В имени можно писать только буквы">
+
+                    <label for="phone">Номер телефона</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+7 777 000 00 00" required pattern="[0-9+ \(\)\-]{10,20}" title="Номер телефона: только цифры, например +7 777 000 00 00">
+
+                    <p class="label">Способ получения</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="get" value="delivery" checked onchange="showCart()"> Доставка</label>
+                        <label class="option"><input type="radio" name="get" value="pickup" onchange="showCart()"> Самовывоз</label>
+                    </div>
+
+                    <label for="address">Адрес доставки</label>
+                    <input type="text" id="address" name="address" placeholder="Улица, дом, квартира (для самовывоза не нужно)">
+
+                    <label for="date">Дата и время</label>
+                    <input type="datetime-local" id="date" name="date" required>
+                </div>
+
+                <button class="btn dark round wide" type="submit" formaction="payment.html">Оплатить картой онлайн</button>
+                <button class="btn light round wide" type="submit" formaction="thanks.html">Оплатить при получении</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer" id="contacts">
+        <div class="container inner">
+            <div class="col">
+                <p class="big">ღFLOREღ</p>
+                <p>Цветочный магазин.</p>
+                <p>Свежие цветы и подарки с доставкой.</p>
+            </div>
+            <div class="col">
+                <p class="head">Оплата</p>
+                <p>Картой онлайн</p>
+                <p>Наличными при получении</p>
+            </div>
+            <div class="col">
+                <p class="head">Доставка</p>
+                <p>По городу и самовывоз</p>
+                <p>Ежедневно 09:00–21:00</p>
+            </div>
+            <div class="col">
+                <p class="head">Контакты</p>
+                <a href="https://wa.me/77762243387">+7 776 224 3387</a>
+                <a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=arinalazovska88%40gmail.com" target="_blank" rel="noopener">arinalazovska88@gmail.com</a>
+            </div>
+        </div>
+        <div class="container">
+            <div class="social">
+                <a href="https://www.instagram.com/quitevcx/" target="_blank" rel="noopener"><img src="images/instagram.jpeg" alt="Instagram"></a>
+                <a href="https://wa.me/77055221784" target="_blank" rel="noopener"><img src="images/whatsapp.jpeg" alt="WhatsApp"></a>
+                <a href="https://t.me/quitevcx" target="_blank" rel="noopener"><img src="images/telegram.jpeg" alt="Telegram"></a>
+            </div>
+            <p class="copy">© 2026 FLORE</p>
+        </div>
+    </footer>
+    <script src="js/cart.js"></script>
+    <script>
+        var deliveryPrice = 1000;
+
+
+        function isPickup() {
+            return document.querySelector('input[name="get"]:checked').value == "pickup";
+        }
+
+
+        function showCart() {
+            var cart = getCart();
+            var box = document.getElementById("items");
+            var html = "";
+
+            if (cart.length == 0) {
+                html = '<div class="empty"><p>В корзине пока пусто</p><a class="btn dark round" href="index.html#catalog">Перейти в каталог</a></div>';
+            }
+
+            for (var i = 0; i < cart.length; i++) {
+                var item = cart[i];
+                var note = "";
+                var imgClass = "";
+                if (item.note) {
+                    note = '<p class="note">' + item.note + '</p>';
+                    imgClass = ' class="flowerimg"';
+                }
+                html = html +
+                    '<div class="item">' +
+                    '<img' + imgClass + ' src="images/' + item.img + '" alt="">' +
+                    '<div>' +
+                    '<h3>' + item.name + '</h3>' +
+                    note +
+                    '<div class="counter">' +
+                    '<button type="button" onclick="changeQty(' + i + ', -1)">−</button>' +
+                    '<p>' + item.qty + '</p>' +
+                    '<button type="button" onclick="changeQty(' + i + ', 1)">+</button>' +
+                    '</div>' +
+                    '</div>' +
+                    '<div class="side">' +
+                    '<p class="price">' + money(item.price * item.qty) + '</p>' +
+                    '<button type="button" class="remove" onclick="removeItem(' + i + ')">Удалить</button>' +
+                    '</div>' +
+                    '</div>';
+            }
+            box.innerHTML = html;
+
+            var goods = goodsTotal();
+            var delivery = 0;
+            if (goods > 0 && !isPickup()) {
+                delivery = deliveryPrice;
+            }
+            document.getElementById("goods").textContent = money(goods);
+            document.getElementById("delivery").textContent = money(delivery);
+            document.getElementById("total").textContent = money(goods + delivery);
+        }
+
+
+        function changeQty(i, step) {
+            var cart = getCart();
+            cart[i].qty = cart[i].qty + step;
+            if (cart[i].qty <= 0) {
+                cart.splice(i, 1);
+            }
+            saveCart(cart);
+            showCart();
+        }
+
+
+        function removeItem(i) {
+            var cart = getCart();
+            cart.splice(i, 1);
+            saveCart(cart);
+            showCart();
+        }
+
+        function checkCart() {
+            if (getCart().length == 0) {
+                alert("Корзина пуста. Добавьте товары из каталога.");
+                return false;
+            }
+            return true;
+        }
+
+        showCart();
+    </script>
+</body>
+</html>
